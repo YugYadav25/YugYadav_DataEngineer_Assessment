@@ -1,0 +1,62 @@
+Data Engineer Practical Assessment
+Level: Fresher      Duration: 48 Hours
+Global Data Engineering Assessment Framework
+This framework is used to evaluate candidates across four distinct engineering tiers after their initial interview round. It focuses on hands-on capabilities in SQL & databases, Python-based ETL, streaming and pipeline orchestration, containerization, and cloud-based data infrastructure.
+Candidate Guidelines & Instructions
+Primary Stack: Python and SQL must be used for all core data processing and querying tasks.
+Databases: PostgreSQL (or MySQL) and, where specified, MongoDB/Redis must be used to demonstrate relational and non-relational data handling.
+Infrastructure & Cost: Candidates must use their own AWS Free Tier (or equivalent cloud trial accounts) and local Docker environments where possible. Keep resource clean-up in mind to avoid unnecessary charges.
+Code Delivery: Every piece of configuration, code, and script must be managed and committed to a Public GitHub Repository.
+Documentation Standard: Readability, structured Markdown files, pipeline/architecture diagrams, and detailed execution logs are heavily weighted in evaluation.
+AI Policy: Generative AI tools may be used as a learning or drafting aid, but candidates must thoroughly explain their implementation during the live technical review.
+
+Standardized Submission Package
+To maintain consistency in grading, all candidates must submit a single compressed file using this exact file structure:
+Directory Structure
+FullName_DataEngineer_Assessment.zip
+•	01_GitHub_Links.txt — Direct links to public repositories
+•	02_Screenshots/ — Organized folders of execution proofs (queries, pipeline runs, dashboards)
+•	03_Documentation/ — Written docs, schema diagrams, and markdown exports
+•	04_Architecture/ — Pipeline/data-flow diagram source files and images (PNG/PDF)
+•	05_Source_Code/ — Mirror copy of the codebase, SQL scripts, and pipeline definitions
+
+Assessment
+Objective: Evaluates core operational knowledge of relational databases, SQL querying (joins, aggregations, window functions), basic Python data cleaning, and standard Git version control workflows.
+Estimated Time: 2 – 3 Hours
+Task 1: Database Setup & Data Loading
+What to Do:
+•	Provision a PostgreSQL instance (locally via Docker, or on an AWS EC2 t2.micro/t3.micro running Ubuntu).
+•	Create a database with at least three related tables (e.g., users, songs, song_plays) based on a provided schema.
+•	Load the provided sample CSV files into these tables using psql \copy or a simple Python script with psycopg2/pandas.
+Expected Outcome: All sample data is correctly loaded into the PostgreSQL tables, verifiable via SELECT COUNT(*) matching the source CSV row counts.
+Task 2: SQL Querying
+What to Do:
+•	Write SQL queries using JOINs to combine the users, songs, and song_plays tables.
+•	Write aggregation queries: total plays per song, total plays per user, and top 10 most-played songs.
+•	Write one query using a window function (e.g., RANK() or ROW_NUMBER()) to find each user's most recently played song.
+Expected Outcome: A SQL script file that runs cleanly against the loaded database and returns correct, verifiable results for each query.
+Task 3: Python Data Cleaning Script
+What to Do:
+•	Write a Python script that reads one of the raw CSV files, removes duplicate rows and rows with missing critical fields, and standardizes column formats (e.g., dates, text casing).
+•	Output the cleaned data to a new CSV file and print a short summary (rows before/after, number of duplicates/nulls removed).
+Expected Outcome: Running the script produces a cleaned CSV file and a console summary clearly showing the cleaning actions taken.
+Task 4: Git & GitHub Setup
+What to Do:
+•	Initialize a public GitHub repository.
+•	Push the SQL scripts, the Python cleaning script, sample data (or a small subset), and a README.md describing how to set up the database and run each script.
+Expected Outcome: A reproducible public repository where following the README from a clean machine recreates the database and produces the cleaned CSV output.
+
+Submission Checklist
+GitHub Repository Link: Containing SQL scripts, Python cleaning script, sample data, and README.md.
+Query Output Screenshots: Screenshots or exported results showing each SQL query running successfully against the loaded data.
+Documentation (README.md): Step-by-step instructions for setting up the database, loading data, and running the cleaning script and SQL queries.
+
+Evaluation Rubric
+Evaluation Area	Focus Points	Marks Allocation
+Database & Data Loading	Correct schema design, successful data load, accurate row counts.	25 Marks
+SQL	Correctness of joins, aggregations, and window function usage.	30 Marks
+Python	Data cleaning logic, code readability, accuracy of summary output.	20 Marks
+GitHub	Clear commit history, correct repository organization.	10 Marks
+Documentation	Step reproducibility, clarity of formatting, inclusion of verification media.	15 Marks
+Total		100 Marks
+
